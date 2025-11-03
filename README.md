@@ -1,44 +1,77 @@
-# Reproductor de Música Interactivo
+---
 
-This template should help get you started developing with Vue 3 in Vite.
+# Reproductor de Música Interactivo con Vue y Pinia
 
-## Recommended IDE Setup
+Este proyecto es un reproductor de música interactivo construido con Vue 3 (Composition API) y Vite. Su objetivo principal es demostrar cómo gestionar un estado de audio complejo y sincronizar múltiples componentes de forma eficiente utilizando Pinia como gestor de estado centralizado.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Concepto Principal: Arquitectura basada en Estado
 
-## Recommended Browser Setup
+La lógica central del reproductor no reside en los componentes, sino en el store de Pinia (`src/stores/musicStore.js`). Este store actúa como la "única fuente de verdad" para:
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+*   **La lista de canciones** (`playlist`).
+*   **La canción que está sonando** (`currentSong`).
+*   **El estado de reproducción** (si está pausado o sonando) (`isPlaying`).
+*   **Las acciones para manipular el estado** (ej. `playOrPause`, `playNext`, `playPrev`, `cancionAleatoria`).
 
-## Customize configuration
+### Sincronización de Componentes
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+Gracias a Pinia, los componentes están completamente desacoplados y solo se comunican con el store:
 
-## Project Setup
+*   **`SongList.vue`**: Lee la `playlist` del store y la renderiza. Al hacer clic en una canción, llama a la acción `musicStore.playOrPause(song)`. También reacciona a los cambios de `currentSong` y `isPlaying` para mostrar el estado "is-playing" visualmente.
+*   **`PlayerControls.vue`**: Lee los detalles de la canción actual (`currentSongDetails`) y el estado `isPlaying` del store para mostrar la información y el icono correcto (play/pausa). Llama a las acciones `playOrPause`, `playNext`, `playPrev` y `cancionAleatoria`.
 
-```sh
-npm install
-```
+### Lógica del Audio
 
-### Compile and Hot-Reload for Development
+El elemento `<audio>` HTML5 se encuentra en `App.vue`.
 
-```sh
-npm run dev
-```
+Un `watchEffect` en `App.vue` observa reactivamente el estado del store de Pinia (`currentSong` y `isPlaying`). Cuando estos valores cambian, el `watchEffect` se ejecuta automáticamente para:
 
-### Compile and Minify for Production
+1.  Actualizar el `src` del elemento `<audio>` con la `audioUrl` de la nueva canción.
+2.  Llamar a `.play()` o `.pause()` en el elemento `<audio>` según el estado de `isPlaying`.
 
-```sh
-npm run build
-```
+Además, el evento `@ended` del reproductor de audio está vinculado a la acción `musicStore.playNext` para implementar la reproducción automática de la siguiente canción.
 
-### Lint with [ESLint](https://eslint.org/)
+## Características
 
-```sh
-npm run lint
-```
+*   **Lista de Canciones**: Muestra la lista completa de canciones cargada desde `src/data/songs.js`.
+*   **Reproducción**: Inicia o pausa la canción seleccionada.
+*   **Controles del Reproductor**: Un pie de página fijo permite controlar la reproducción (Play/Pausa, Siguiente, Anterior, Aleatorio).
+*   **Estado Visual**: La canción que está sonando actualmente se resalta en la lista (`.is-playing`).
+*   **Reproducción Continua**: Al terminar una canción, la siguiente en la lista se reproduce automáticamente.
+
+## Tecnologías Utilizadas
+
+*   **Vue 3**: Framework principal, utilizando la sintaxis `<script setup>` (Composition API).
+*   **Pinia**: Gestor de estado centralizado para Vue.
+*   **Vite**: Herramienta de frontend para el desarrollo y compilación.
+*   **ESLint + Prettier**: Para el formateo y la calidad del código.
+
+## Instalación y Ejecución del Proyecto
+
+1.  **Clona el repositorio:**
+    ```bash
+    git clone <URL-DEL-REPOSITORIO>
+    cd <NOMBRE-DEL-REPOSITORIO>
+    ```
+
+2.  **Instala las dependencias:**
+    ```bash
+    npm install
+    ```
+
+3.  **Inicia el servidor de desarrollo:**
+    ```bash
+    npm run dev
+    ```
+
+4.  Abre la URL indicada (usualmente `http://localhost:5173`) en tu navegador.
+
+## Scripts Disponibles
+
+Basado en `package.json`:
+
+*   `npm run dev`: Inicia el servidor de desarrollo con hot-reload.
+*   `npm run build`: Compila y minimiza el proyecto para producción.
+*   `npm run preview`: Sirve localmente la compilación de producción.
+*   `npm run lint`: Ejecuta ESLint para encontrar y corregir problemas en el código.
+*   `npm run format`: Formatea el código fuente usando Prettier.
