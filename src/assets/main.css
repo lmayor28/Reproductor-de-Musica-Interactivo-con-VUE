@@ -1,0 +1,213 @@
+/* Estilos Globales */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+:root {
+  --primary-color: #1DB954; /* Verde Spotify */
+  --background-color: #121212;
+  --surface-color: #1e1e1e;
+  --text-color: #FFFFFF;
+  --text-color-secondary: #b3b3b3;
+  --highlight-color: #282828;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+main {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+/* --- Componente AppHeader --- */
+.app-header {
+  background-color: var(--surface-color);
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--highlight-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-header .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.app-header .logo span {
+  color: var(--primary-color);
+}
+
+/* --- Componente SongList --- */
+.song-list {
+  list-style: none;
+}
+
+.song-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.song-item:hover {
+  background-color: var(--highlight-color);
+}
+
+/* ESTADO ACTIVO: Esta es la clave visual */
+.song-item.is-playing {
+  background-color: var(--primary-color);
+  color: var(--background-color);
+}
+.song-item.is-playing .song-artist,
+.song-item.is-playing .song-duration {
+  color: var(--background-color);
+}
+
+.song-item-cover img {
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
+  margin-right: 16px;
+}
+
+.song-item-info {
+  flex-grow: 1;
+}
+
+.song-title {
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.song-artist {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+}
+
+.song-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.song-duration {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+  width: 50px; /* Ancho fijo para alinear */
+  text-align: right;
+}
+
+.play-button {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: transform 0.1s ease;
+}
+
+.play-button:hover {
+  transform: scale(1.1);
+}
+
+.song-item.is-playing .play-button {
+  background-color: var(--background-color);
+  color: var(--primary-color);
+}
+
+
+/* --- Componente PlayerControls --- */
+.player-controls {
+  background-color: var(--surface-color);
+  border-top: 1px solid var(--highlight-color);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-shrink: 0; /* Evita que se encoja */
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+}
+
+.player-info img {
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
+  margin-right: 12px;
+}
+
+.player-info .song-title {
+  font-size: 0.875rem;
+}
+.player-info .song-artist {
+  font-size: 0.75rem;
+}
+
+.player-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.player-buttons button {
+  background: none;
+  border: none;
+  color: var(--text-color-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.player-buttons button:hover {
+  color: var(--text-color);
+}
+
+.player-buttons .play-pause-btn {
+  background-color: var(--text-color);
+  color: var(--background-color);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-buttons .play-pause-btn:hover {
+  transform: scale(1.05);
+  color: var(--background-color);
+}
+
